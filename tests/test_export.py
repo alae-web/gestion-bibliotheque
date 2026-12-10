@@ -7,8 +7,8 @@ def test_exporter_csv(biblio, tmp_path):
     exporter_csv(biblio, fichier)
     with open(fichier, newline="", encoding="utf-8") as f:
         lignes = list(csv.reader(f))
-        assert lignes[0] == ["isbn", "titre", "auteur", "disponible"]
-        assert len(lignes) == 4 # en-tête + 3 livres
+    assert lignes[0] == ["isbn", "titre", "auteur", "disponible"]
+    assert len(lignes) == 4 # en-tête + 3 livres
 
 def test_exporter_csv_avec_faux_catalogue(tmp_path):
     faux = Mock()
