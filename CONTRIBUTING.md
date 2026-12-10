@@ -19,3 +19,9 @@ par de nouveaux commits.
 ## Signaler un problème
 Ouvrez une issue en décrivant le comportement attendu, le comportement
 observé et les étapes pour le reproduire.
+7. Faites des commits atomiques, avec des messages au format `type: résumé`
+(`feat`, `fix`, `docs`, `chore`, `test`).
+- Tous les tests doivent passer avant toute demande de revue : `pytest`.
+- Toute nouvelle fonctionnalité ou correction de bug s'accompagne d'un test.
+- La couverture ne doit pas descendre sous 80 % :
+`pytest --cov=bibliotheque --cov-fail-under=80`.
