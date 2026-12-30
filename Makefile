@@ -31,9 +31,10 @@ help:
 venv: .venv
 
 # Fichier témoin : réinstalle seulement si requirements-dev.txt a changé
-.venv/.installed: requirements-dev.txt | .venv
-	$(BIN)/python -m pip install -r requirements-dev.txt
-	$(BIN)/python -c "import pathlib; pathlib.Path('.venv/.installed').touch()"
+.venv/.installed: pyproject.toml | .venv
+	$(BIN)/python -m pip install -e ".[dev]"
+	$(BIN)/python -c "open('.venv/.installed', 'w').close()"
+
 
 
 install: .venv/.installed
