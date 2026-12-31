@@ -20,3 +20,37 @@ python -m bibliotheque.main
 
 ## Contribuer
 Consultez [CONTRIBUTING.md](CONTRIBUTING.md) avant d'ouvrir une pull request.
+## Installation
+
+Depuis un paquet construit (`make build`) :
+
+```bash
+pip install dist/gestion_bibliotheque-0.1.0-py3-none-any.whl
+```
+
+Pour développer (installation « éditable ») :
+
+```bash
+pip install -e ".[dev]"
+```
+
+## Utilisation
+
+```bash
+bibliotheque --version
+bibliotheque ajouter 978-2-07-036822-8 "La Peste" "Albert Camus"
+bibliotheque lister
+```
+
+## Développement
+
+Pour vérifier la qualité du code et lancer les tests :
+
+```bash
+make check
+make dist-check
+```
+
+## Versions
+
+Le projet suit le versionnement sémantique. Le numéro est défini à un seul endroit, `bibliotheque/__init__.py`. Chaque version est marquée par un tag annoté `vX.Y.Z`.
