@@ -25,3 +25,5 @@ observé et les étapes pour le reproduire.
 - Toute nouvelle fonctionnalité ou correction de bug s'accompagne d'un test.
 - La couverture ne doit pas descendre sous 80 % :
 `pytest --cov=bibliotheque --cov-fail-under=80`.
+- Avant de proposer une version : `make dist-check` doit réussir.
+- Le numéro de version ne se modifie qu'à un seul endroit (`bibliotheque/__init__.py`) et suit le versionnement sémantique ; chaque version est marquée par un tag annoté `vX.Y.Z`.

@@ -12,29 +12,30 @@ PYTHON ?= python
 SEUIL ?= 80
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install test cov check run clean all
+.PHONY: help venv install test cov check run build dist-check clean all
 
 help:
 	@echo "Cibles disponibles :"
-	@echo " make venv      crée l'environnement virtuel .venv"
-	@echo " make install   installe les dépendances de développement"
-	@echo " make test      lance les tests"
-	@echo " make cov       tests + couverture (rapport texte et HTML)"
-	@echo " make check     tests + seuil de couverture (SEUIL=$(SEUIL))"
-	@echo " make run       lance le programme"
-	@echo " make clean     supprime les fichiers générés"
-	@echo " make all       install + check"
+	@echo " make venv       crée l'environnement virtuel .venv"
+	@echo " make install    installe les dépendances de développement"
+	@echo " make test       lance les tests"
+	@echo " make cov        tests + couverture (rapport texte et HTML)"
+	@echo " make check      tests + seuil de couverture (SEUIL=$(SEUIL))"
+	@echo " make run        lance le programme"
+	@echo " make build      construit les paquets sdist et wheel dans dist/"
+	@echo " make dist-check vérifie les métadonnées des paquets construits"
+	@echo " make clean      supprime les fichiers générés"
+	@echo " make all        install + check"
 
 .venv:
 	$(PYTHON) -m venv .venv
 
 venv: .venv
 
-# Fichier témoin : réinstalle seulement si requirements-dev.txt a changé
-.venv/.installed: requirements-dev.txt | .venv
-	$(BIN)/python -m pip install -r requirements-dev.txt
-	$(BIN)/python -c "import pathlib; pathlib.Path('.venv/.installed').touch()"
-
+# Fichier témoin : réinstalle seulement si pyproject.toml a changé
+.venv/.installed: pyproject.toml | .venv
+	$(BIN)/python -m pip install -e ".[dev]"
+	$(BIN)/python -c "open('.venv/.installed', 'w').close()"
 
 install: .venv/.installed
 
@@ -50,8 +51,14 @@ check: install
 run: install
 	$(BIN)/python -m bibliotheque.main
 
+build: install
+	$(BIN)/python -m build
+
+dist-check: build
+	$(BIN)/python -m twine check dist/*
+
 all: install check
 
 clean:
-	rm -rf .pytest_cache htmlcov .coverage .tox .nox
+	rm -rf .pytest_cache htmlcov .coverage .tox .nox dist build *.egg-info
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +
